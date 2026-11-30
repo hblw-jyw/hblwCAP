@@ -1,0 +1,19 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\QuickRecord.Core\QuickRecord.Core.csproj" />
+    <ProjectReference Include="..\QuickRecord.Capture\QuickRecord.Capture.csproj" />
+    <ProjectReference Include="..\QuickRecord.Audio\QuickRecord.Audio.csproj" />
+    <ProjectReference Include="..\QuickRecord.Encoder\QuickRecord.Encoder.csproj" />
+    <ProjectReference Include="..\QuickRecord.Infrastructure\QuickRecord.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+</Project>

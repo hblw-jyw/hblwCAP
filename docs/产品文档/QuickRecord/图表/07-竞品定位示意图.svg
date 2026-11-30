@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="600" viewBox="0 0 1100 600">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#64748b"/></marker></defs>
+<rect width="100%" height="100%" fill="#f8fafc"/>
+<text x="550.0" y="34" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#0f172a">竞品定位与 QuickRecord 差异化方向</text>
+<line x1="160" y1="480" x2="960" y2="480" stroke="#64748b" stroke-width="2"/>
+<line x1="160" y1="480" x2="160" y2="100" stroke="#64748b" stroke-width="2"/>
+<text x="560" y="535" text-anchor="middle" font-family="Microsoft YaHei" font-size="14" fill="#475569">操作复杂度：低 → 高</text>
+<text x="45" y="290" transform="rotate(-90 45 290)" text-anchor="middle" font-family="Microsoft YaHei" font-size="14" fill="#475569">专业能力：低 → 高</text>
+<text x="170" y="500" font-family="Microsoft YaHei" font-size="11" fill="#64748b">低</text>
+<text x="930" y="500" font-family="Microsoft YaHei" font-size="11" fill="#64748b">高</text>
+<text x="135" y="475" font-family="Microsoft YaHei" font-size="11" fill="#64748b">低</text>
+<text x="135" y="110" font-family="Microsoft YaHei" font-size="11" fill="#64748b">高</text>
+<circle cx="270" cy="390" r="10" fill="#64748b"/>
+<text x="285" y="395" font-family="Microsoft YaHei" font-size="13" font-weight="700" fill="#64748b">Snipping Tool</text>
+<circle cx="650" cy="220" r="10" fill="#0ea5e9"/>
+<text x="665" y="225" font-family="Microsoft YaHei" font-size="13" font-weight="700" fill="#0ea5e9">Bandicam</text>
+<circle cx="760" cy="150" r="10" fill="#8b5cf6"/>
+<text x="775" y="155" font-family="Microsoft YaHei" font-size="13" font-weight="700" fill="#8b5cf6">OBS</text>
+<circle cx="530" cy="300" r="10" fill="#16a34a"/>
+<text x="545" y="305" font-family="Microsoft YaHei" font-size="13" font-weight="700" fill="#16a34a">ShareX</text>
+<circle cx="430" cy="280" r="10" fill="#d97706"/>
+<text x="445" y="285" font-family="Microsoft YaHei" font-size="13" font-weight="700" fill="#d97706">ScreenToGif</text>
+<circle cx="350" cy="180" r="10" fill="#dc2626"/>
+<text x="365" y="185" font-family="Microsoft YaHei" font-size="13" font-weight="700" fill="#dc2626">QuickRecord 目标</text>
+<text x="560" y="570" text-anchor="middle" font-family="Microsoft YaHei" font-size="11" fill="#94a3b8">示意性产品定位，不是实测评分；竞品位置需通过统一实机测试校准</text>
+</svg>

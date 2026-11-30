@@ -19,6 +19,7 @@
                 <Button Content="快捷键" Tag="Hotkey" Click="Nav_Click" Style="{StaticResource NavButton}"/>
                 <Button Content="保存" Tag="Save" Click="Nav_Click" Style="{StaticResource NavButton}"/>
                 <Button Content="语言" Tag="Language" Click="Nav_Click" Style="{StaticResource NavButton}"/>
+                <Button Content="兼容性" Tag="Capability" Click="Nav_Click" Style="{StaticResource NavButton}"/>
                 <Button Content="高级" Tag="Advanced" Click="Nav_Click" Style="{StaticResource NavButton}"/>
             </StackPanel>
         </Border>

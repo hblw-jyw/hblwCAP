@@ -1,0 +1,13 @@
+flowchart LR
+    A[Windows Graphics Capture] --> D[时间戳与同步]
+    B[WASAPI 系统声音] --> D
+    C[WASAPI 麦克风] --> D
+    E[鼠标事件] --> F[指针与点击效果合成]
+    F --> D
+    D --> G[有界缓冲队列]
+    G --> H[硬件编码自动选择]
+    H --> I[软件编码回退]
+    H --> J[FFmpeg 封装]
+    I --> J
+    J --> K[本地 MP4 / 临时文件]
+    K --> L[历史记录与剪切]

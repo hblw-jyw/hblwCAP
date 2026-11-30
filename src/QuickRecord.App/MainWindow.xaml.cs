@@ -21,6 +21,7 @@ public partial class MainWindow : Window
         _vm.OpenSettings = () => new SettingsWindow(_loc) { Owner = this }.ShowDialog();
         _vm.OnRecordingStarted = () => new FloatingControl(_loc, _vm).Show();
         DataContext = _vm;
+        Loaded += (_, _) => _vm.RunCaptureDiagnostics();
     }
 
     private void Scope_Checked(object sender, RoutedEventArgs e)

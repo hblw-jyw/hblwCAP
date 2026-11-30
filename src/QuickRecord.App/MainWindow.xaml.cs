@@ -18,7 +18,7 @@ public partial class MainWindow : Window
         InitializeComponent();
         _loc = new LocalizationService();
         _vm = new MainViewModel(_loc);
-        _vm.OpenSettings = () => new SettingsWindow(_loc) { Owner = this }.ShowDialog();
+        _vm.OpenSettings = () => new SettingsWindow(_loc, _vm.Capabilities) { Owner = this }.ShowDialog();
         _vm.OnRecordingStarted = () => new FloatingControl(_loc, _vm).Show();
         DataContext = _vm;
         Loaded += (_, _) => _vm.RunCaptureDiagnostics();

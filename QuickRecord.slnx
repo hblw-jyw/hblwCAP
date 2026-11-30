@@ -1,2 +1,12 @@
 <Solution>
+  <Folder Name="/src/">
+    <Project Path="src/QuickRecord.App/QuickRecord.App.csproj" />
+    <Project Path="src/QuickRecord.Audio/QuickRecord.Audio.csproj" />
+    <Project Path="src/QuickRecord.Capture/QuickRecord.Capture.csproj" />
+    <Project Path="src/QuickRecord.Core/QuickRecord.Core.csproj" />
+    <Project Path="src/QuickRecord.Encoder/QuickRecord.Encoder.csproj" />
+    <Project Path="src/QuickRecord.Infrastructure/QuickRecord.Infrastructure.csproj" />
+    <Project Path="src/QuickRecord.Tests/QuickRecord.Tests.csproj" />
+    <Project Path="src/QuickRecord.Video/QuickRecord.Video.csproj" />
+  </Folder>
 </Solution>

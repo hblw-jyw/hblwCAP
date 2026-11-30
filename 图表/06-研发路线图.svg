@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="570" viewBox="0 0 1100 570">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#64748b"/></marker></defs>
+<rect width="100%" height="100%" fill="#f8fafc"/>
+<text x="550.0" y="34" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#0f172a">QuickRecord 研发路线图</text>
+<rect x="55" y="170" width="145" height="180" rx="12" fill="#eaf2ff" stroke="#3b82f6" stroke-width="1.6"/>
+<text x="127.5" y="197" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#0f172a">M0</text>
+<text x="127.5" y="220" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">技术验证</text>
+<text x="127.5" y="238" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">WGC / D3D11</text>
+<text x="127.5" y="256" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">WASAPI / FFmpeg</text>
+<rect x="225" y="170" width="145" height="180" rx="12" fill="#eaf2ff" stroke="#3b82f6" stroke-width="1.6"/>
+<text x="297.5" y="197" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#0f172a">M1</text>
+<text x="297.5" y="220" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">无声录屏</text>
+<text x="297.5" y="238" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">屏幕采集</text>
+<text x="297.5" y="256" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">H.264 输出</text>
+<rect x="395" y="170" width="145" height="180" rx="12" fill="#eaf2ff" stroke="#3b82f6" stroke-width="1.6"/>
+<text x="467.5" y="197" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#0f172a">M2</text>
+<text x="467.5" y="220" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">音频同步</text>
+<text x="467.5" y="238" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">系统声音</text>
+<text x="467.5" y="256" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">麦克风独立轨</text>
+<rect x="565" y="170" width="145" height="180" rx="12" fill="#eaf2ff" stroke="#3b82f6" stroke-width="1.6"/>
+<text x="637.5" y="197" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#0f172a">M3</text>
+<text x="637.5" y="220" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">交互体验</text>
+<text x="637.5" y="238" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">横向 UI</text>
+<text x="637.5" y="256" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">快捷键 / 悬浮栏</text>
+<rect x="735" y="170" width="145" height="180" rx="12" fill="#eaf2ff" stroke="#3b82f6" stroke-width="1.6"/>
+<text x="807.5" y="197" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#0f172a">M4</text>
+<text x="807.5" y="220" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">鼠标增强</text>
+<text x="807.5" y="238" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">指针 / 点击</text>
+<text x="807.5" y="256" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">演示效果</text>
+<rect x="905" y="170" width="145" height="180" rx="12" fill="#eaf2ff" stroke="#3b82f6" stroke-width="1.6"/>
+<text x="977.5" y="197" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="15" font-weight="700" fill="#0f172a">M5-M7</text>
+<text x="977.5" y="220" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">完整交付</text>
+<text x="977.5" y="238" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">剪切 / 恢复</text>
+<text x="977.5" y="256" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">Portable / 离线验收</text>
+<path d="M200,260 L225,260" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M370,260 L395,260" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M540,260 L565,260" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M710,260 L735,260" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M880,260 L905,260" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="550" y="405" text-anchor="middle" font-family="Microsoft YaHei" font-size="14" fill="#475569">每个里程碑必须交付：可运行版本 + 测试记录 + 文档更新 + 演示证据</text>
+<text x="550" y="455" text-anchor="middle" font-family="Microsoft YaHei" font-size="13" fill="#64748b">本地 AI Pack 属于后续可选扩展，不阻塞 V1.0 核心录屏发布</text>
+</svg>

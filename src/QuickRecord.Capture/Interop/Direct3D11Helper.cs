@@ -63,6 +63,40 @@ internal static class Direct3D11Helper
         return device;
     }
 
+    /// <summary>
+    /// 探测硬件 D3D11 设备（带 BGRA_SUPPORT）是否可创建。
+    /// WGC 采集依赖此能力；远程桌面/无 GPU 环境会失败。
+    /// 探测只创建并立即释放设备，不持有资源。
+    /// </summary>
+    public static (bool ok, string detail) ProbeHardwareDevice()
+    {
+        var hr = D3D11CreateDevice(
+            IntPtr.Zero, D3D_DRIVER_TYPE.HARDWARE, IntPtr.Zero,
+            D3D11_CREATE_DEVICE_BGRA_SUPPORT,
+            IntPtr.Zero, 0, D3D11_SDK_VERSION,
+            out var device, out var level, out var ctx);
+        if (hr < 0)
+            return (false, $"硬件 D3D11 设备创建失败 (0x{hr:X8})，可能是远程会话、无 GPU 或驱动不支持");
+
+        if (device != IntPtr.Zero) Marshal.Release(device);
+        if (ctx != IntPtr.Zero) Marshal.Release(ctx);
+        return (true, $"硬件 D3D11 可用 (Feature Level 0x{level:X})");
+    }
+
+    /// <summary>探测软件 WARP 设备（不带 BGRA）是否可创建，用于判断基础图形能力。</summary>
+    public static (bool ok, string detail) ProbeSoftwareDevice()
+    {
+        var hr = D3D11CreateDevice(
+            IntPtr.Zero, D3D_DRIVER_TYPE.SOFTWARE, IntPtr.Zero, 0,
+            IntPtr.Zero, 0, D3D11_SDK_VERSION,
+            out var device, out _, out var ctx);
+        if (hr < 0) return (false, $"软件 WARP 设备创建失败 (0x{hr:X8})");
+
+        if (device != IntPtr.Zero) Marshal.Release(device);
+        if (ctx != IntPtr.Zero) Marshal.Release(ctx);
+        return (true, "软件 WARP 设备可用");
+    }
+
     // IDXGIDevice 的 IID
     private static readonly Guid IdxgiDeviceIid = new("54EC77FA-1377-44E6-8C32-88FD5DF44C03");
 

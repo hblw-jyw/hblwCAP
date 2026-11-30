@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="560" viewBox="0 0 1100 560">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#64748b"/></marker></defs>
+<rect width="100%" height="100%" fill="#f8fafc"/>
+<text x="550.0" y="34" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#0f172a">完全离线架构与可选本地 AI</text>
+<rect x="350" y="70" width="400" height="85" rx="12" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.6"/>
+<text x="550.0" y="97" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#0f172a">QuickRecord 主程序</text>
+<text x="550.0" y="120" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">录屏 / 音频 / 编码 / 剪切 / 历史</text>
+<path d="M550,155 L550,210" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="100" y="220" width="300" height="105" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+<text x="250.0" y="247" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#0f172a">本地运行环境</text>
+<text x="250.0" y="270" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">WGC / WASAPI / FFmpeg</text>
+<text x="250.0" y="288" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">SQLite / JSON / 本地文件</text>
+<rect x="440" y="220" width="220" height="105" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+<text x="550.0" y="247" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#0f172a">网络策略</text>
+<text x="550.0" y="270" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">不主动联网</text>
+<text x="550.0" y="288" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">无登录 / 无云 API / 无遥测</text>
+<rect x="700" y="220" width="300" height="105" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+<text x="850.0" y="247" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#0f172a">可选离线 AI Pack</text>
+<text x="850.0" y="270" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">OCR / ASR / 轻量模型</text>
+<text x="850.0" y="288" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">独立导入 / 本地推理</text>
+<path d="M550,210 L250,220" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M550,210 L550,220" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M550,210 L850,220" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M250,325 L250,390" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M850,325 L850,390" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="100" y="400" width="300" height="80" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+<text x="250.0" y="427" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#0f172a">核心录屏不依赖 AI</text>
+<text x="250.0" y="450" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">没有模型仍完整录制</text>
+<rect x="700" y="400" width="300" height="80" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+<text x="850.0" y="427" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#0f172a">AI 不影响录制</text>
+<text x="850.0" y="450" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">录制优先 / 后台分析 / 可取消</text>
+<text x="550" y="520" text-anchor="middle" font-family="Microsoft YaHei" font-size="14" fill="#475569">无网络、无账号、无 Token；模型通过本地文件或 U 盘导入</text>
+</svg>

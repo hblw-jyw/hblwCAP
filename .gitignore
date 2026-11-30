@@ -40,3 +40,4 @@ desktop.ini
 
 # WorkBuddy project data is intentionally NOT ignored (see project rule)
 scripts/push_to_github.ps1
+scripts/push_ui.ps1

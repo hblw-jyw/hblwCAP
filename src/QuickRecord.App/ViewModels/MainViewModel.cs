@@ -1,6 +1,8 @@
+using System.Linq;
 using System.Windows;
 using System.Windows.Input;
 using QuickRecord.App.Localization;
+using QuickRecord.Capture;
 
 namespace QuickRecord.App.ViewModels;
 
@@ -90,6 +92,30 @@ public sealed class MainViewModel : ViewModelBase
     {
         get => _status;
         private set => SetProperty(ref _status, value);
+    }
+
+    private string _captureInfo = "WGC 未检测";
+    public string CaptureInfo
+    {
+        get => _captureInfo;
+        private set => SetProperty(ref _captureInfo, value);
+    }
+
+    /// <summary>采集诊断：枚举显示器并报告 WGC 支持情况（用户可在真实设备上验证）</summary>
+    public void RunCaptureDiagnostics()
+    {
+        try
+        {
+            var supported = WgcScreenCapture.IsSupported();
+            var monitors = DisplayEnumerator.EnumerateMonitors();
+            CaptureInfo = supported
+                ? $"WGC 可用 · 显示器 {monitors.Count} 台 · {string.Join(", ", monitors.Select(m => $"{m.Width}x{m.Height}{(m.IsPrimary ? "(主)" : "")}"))}"
+                : "WGC 不可用（需 Win10 1809+）";
+        }
+        catch (Exception ex)
+        {
+            CaptureInfo = $"采集诊断失败: {ex.Message}";
+        }
     }
 
     public ICommand StartCommand { get; }

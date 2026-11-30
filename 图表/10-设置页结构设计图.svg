@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#64748b"/></marker></defs>
+<rect width="100%" height="100%" fill="#f8fafc"/>
+<text x="600.0" y="30" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#0f172a">QuickRecord 设置页结构设计图</text>
+<rect x="70" y="80" width="1060" height="420" rx="20" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<rect x="95" y="115" width="180" height="350" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
+<text x="185.0" y="141" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#0f172a">左侧导航</text>
+<text x="185.0" y="163" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">录制</text>
+<text x="185.0" y="181" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">声音</text>
+<text x="185.0" y="199" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">鼠标</text>
+<text x="185.0" y="217" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">快捷键</text>
+<text x="185.0" y="235" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">保存</text>
+<text x="185.0" y="253" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">语言</text>
+<text x="185.0" y="271" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">高级</text>
+<rect x="300" y="115" width="805" height="85" rx="12" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.6"/>
+<text x="702.5" y="141" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#0f172a">当前设置分组内容区</text>
+<text x="702.5" y="163" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">显示对应分类设置项；高级参数放这里，不进入主界面</text>
+<rect x="300" y="220" width="245" height="100" rx="12" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.6"/>
+<text x="422.5" y="246" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#0f172a">录制</text>
+<text x="422.5" y="268" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">分辨率 / FPS</text>
+<text x="422.5" y="286" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">码率 / 编码器</text>
+<rect x="580" y="220" width="245" height="100" rx="12" fill="#dcfce7" stroke="#22c55e" stroke-width="1.6"/>
+<text x="702.5" y="246" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#0f172a">声音</text>
+<text x="702.5" y="268" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">系统声音设备</text>
+<text x="702.5" y="286" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">麦克风设备 / 音轨</text>
+<rect x="860" y="220" width="245" height="100" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.6"/>
+<text x="982.5" y="246" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#0f172a">鼠标与快捷键</text>
+<text x="982.5" y="268" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">点击效果参数</text>
+<text x="982.5" y="286" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">全局快捷键</text>
+<rect x="300" y="340" width="245" height="100" rx="12" fill="#ede9fe" stroke="#8b5cf6" stroke-width="1.6"/>
+<text x="422.5" y="366" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#0f172a">保存</text>
+<text x="422.5" y="388" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">保存路径</text>
+<text x="422.5" y="406" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">命名规则</text>
+<text x="422.5" y="424" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">自动打开文件夹</text>
+<rect x="580" y="340" width="245" height="100" rx="12" fill="#fee2e2" stroke="#ef4444" stroke-width="1.6"/>
+<text x="702.5" y="366" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#0f172a">语言</text>
+<text x="702.5" y="388" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">简体中文（默认）</text>
+<text x="702.5" y="406" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">English</text>
+<text x="702.5" y="424" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">重启或即时切换策略</text>
+<rect x="860" y="340" width="245" height="100" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>
+<text x="982.5" y="366" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#0f172a">高级</text>
+<text x="982.5" y="388" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">恢复 / 日志</text>
+<text x="982.5" y="406" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">离线 AI / 调试</text>
+</svg>

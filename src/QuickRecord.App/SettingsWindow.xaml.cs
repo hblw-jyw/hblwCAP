@@ -1,17 +1,21 @@
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
 using QuickRecord.App.Localization;
+using QuickRecord.Capture;
 
 namespace QuickRecord.App;
 
 public partial class SettingsWindow : Window
 {
     private readonly LocalizationService _loc;
+    private readonly IReadOnlyList<CapabilityResult> _capabilities;
 
-    public SettingsWindow(LocalizationService loc)
+    public SettingsWindow(LocalizationService loc, IReadOnlyList<CapabilityResult>? capabilities = null)
     {
         InitializeComponent();
         _loc = loc;
+        _capabilities = capabilities ?? CapabilityDetector.DetectAll();
     }
 
     private void Nav_Click(object sender, RoutedEventArgs e)
@@ -27,6 +31,7 @@ public partial class SettingsWindow : Window
             "Hotkey" => "快捷键",
             "Save" => "保存设置",
             "Language" => _loc["Language"],
+            "Capability" => "设备能力与兼容性",
             "Advanced" => "高级设置",
             _ => "设置"
         }, FontSize = 16, FontWeight = FontWeights.Bold, Margin = new Thickness(0, 0, 0, 16) };
@@ -37,6 +42,7 @@ public partial class SettingsWindow : Window
             case "Record": AddRecordSettings(); break;
             case "Audio": AddAudioSettings(); break;
             case "Language": AddLanguageSettings(); break;
+            case "Capability": AddCapabilitySettings(); break;
             case "Save": AddSaveSettings(); break;
             default:
                 ContentPanel.Children.Add(new TextBlock
@@ -75,6 +81,40 @@ public partial class SettingsWindow : Window
         stack.Children.Add(zh);
         stack.Children.Add(en);
         ContentPanel.Children.Add(stack);
+    }
+
+    private void AddCapabilitySettings()
+    {
+        ContentPanel.Children.Add(new TextBlock
+        {
+            Text = "本机检测结果：不支持的功能已在主界面灰掉。核心功能在普通 Windows 电脑上可用，高硬件要求的功能属于可选扩展。",
+            FontSize = 12, Foreground = Brushes.SlateGray, TextWrapping = TextWrapping.Wrap,
+            Margin = new Thickness(0, 0, 0, 12)
+        });
+
+        foreach (var c in _capabilities)
+        {
+            var row = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 6, 0, 0) };
+
+            var (label, color) = c.State switch
+            {
+                CapabilityState.Supported => ("● 支持", Brushes.SeaGreen),
+                CapabilityState.Limited => ("◐ 受限", Brushes.DarkGoldenrod),
+                _ => ("○ 不支持", Brushes.IndianRed)
+            };
+            row.Children.Add(new TextBlock { Text = label, Width = 62, FontSize = 13, Foreground = color, VerticalAlignment = VerticalAlignment.Top });
+
+            var info = new StackPanel { Width = 360 };
+            var name = c.DisplayName + (c.IsExtension ? "（扩展）" : "");
+            info.Children.Add(new TextBlock { Text = name, FontSize = 13, FontWeight = FontWeights.SemiBold });
+            info.Children.Add(new TextBlock
+            {
+                Text = c.Detail, FontSize = 11, Foreground = Brushes.SlateGray,
+                TextWrapping = TextWrapping.Wrap
+            });
+            row.Children.Add(info);
+            ContentPanel.Children.Add(row);
+        }
     }
 
     private void AddSaveSettings()

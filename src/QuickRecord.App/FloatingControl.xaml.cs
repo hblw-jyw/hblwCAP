@@ -25,12 +25,18 @@ public partial class FloatingControl : Window
         DataContext = this;
 
         _timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
-        _timer.Tick += (_, _) => { if (_vm.State == RecordState.Recording) _elapsed += TimeSpan.FromSeconds(1); OnPropertyChanged(nameof(Elapsed)); };
+        _timer.Tick += (_, _) =>
+        {
+            if (_vm.State == RecordState.Recording) _elapsed += TimeSpan.FromSeconds(1);
+            OnPropertyChanged(nameof(Elapsed));
+            OnPropertyChanged(nameof(FrameInfo));
+        };
         _timer.Start();
     }
 
     public string Elapsed => $"{_elapsed:hh\\:mm\\:ss}";
     public string PauseLabel => _vm.State == RecordState.Paused ? _loc["Resume"] : _loc["Pause"];
+    public string FrameInfo => $"{_vm.CurrentFps:F0} FPS · {_vm.CapturedFrames} 帧";
 
     private void TitleBar_MouseLeftButtonDown(object sender, MouseButtonEventArgs e) => DragMove();
 

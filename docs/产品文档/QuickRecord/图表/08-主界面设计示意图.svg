@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420">
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#64748b"/></marker></defs>
+<rect width="100%" height="100%" fill="#f8fafc"/>
+<text x="600.0" y="30" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#0f172a">QuickRecord 主界面设计示意图（横向长条）</text>
+<rect x="70" y="80" width="1060" height="280" rx="26" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<rect x="95" y="120" width="145" height="165" rx="12" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.6"/>
+<text x="167.5" y="146" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#0f172a">品牌区</text>
+<text x="167.5" y="168" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">Logo</text>
+<text x="167.5" y="186" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">QuickRecord</text>
+<text x="167.5" y="204" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">设置 / 历史</text>
+<rect x="260" y="120" width="255" height="165" rx="12" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.6"/>
+<text x="387.5" y="146" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#0f172a">录制范围</text>
+<text x="387.5" y="168" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">全屏</text>
+<text x="387.5" y="186" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">区域</text>
+<text x="387.5" y="204" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">窗口</text>
+<rect x="535" y="120" width="210" height="165" rx="12" fill="#dcfce7" stroke="#22c55e" stroke-width="1.6"/>
+<text x="640.0" y="146" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#0f172a">声音</text>
+<text x="640.0" y="168" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">系统声音：开</text>
+<text x="640.0" y="186" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">麦克风：开</text>
+<text x="640.0" y="204" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">设备状态可见</text>
+<rect x="765" y="120" width="180" height="165" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>
+<text x="855.0" y="146" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#0f172a">画质</text>
+<text x="855.0" y="168" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">1080P / 30FPS</text>
+<text x="855.0" y="186" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">鼠标效果：开</text>
+<text x="855.0" y="204" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#475569">语言：中文</text>
+<rect x="965" y="120" width="140" height="165" rx="12" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.6"/>
+<text x="1035.0" y="146" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="16" font-weight="700" fill="#ffffff">开始录制</text>
+<text x="1035.0" y="168" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#eff6ff">醒目主按钮</text>
+<text x="1035.0" y="186" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#eff6ff">3 秒倒计时</text>
+<text x="600" y="395" text-anchor="middle" font-family="Microsoft YaHei" font-size="13" fill="#64748b">设计原则：信息少、操作清晰、普通用户三步内完成录制准备</text>
+</svg>

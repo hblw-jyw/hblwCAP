@@ -16,4 +16,16 @@
     <UseWPF>true</UseWPF>
   </PropertyGroup>
 
+  <!-- 随包 FFmpeg：构建后复制到输出目录，安装时随程序一起分发 -->
+  <ItemGroup>
+    <None Include="..\..\third_party\ffmpeg\bin\ffmpeg.exe" Condition="Exists('..\..\third_party\ffmpeg\bin\ffmpeg.exe')">
+      <Link>third_party\ffmpeg\bin\ffmpeg.exe</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="..\..\third_party\ffmpeg\LICENSE" Condition="Exists('..\..\third_party\ffmpeg\LICENSE')">
+      <Link>third_party\ffmpeg\LICENSE</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
 </Project>

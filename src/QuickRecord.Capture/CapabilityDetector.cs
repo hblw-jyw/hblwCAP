@@ -182,8 +182,8 @@ public static class CapabilityDetector
                 DisplayName = "视频编码（FFmpeg）",
                 State = found is null ? CapabilityState.Unsupported : CapabilityState.Supported,
                 Detail = found is null
-                    ? "未找到 ffmpeg.exe；请确认 Portable 包完整，或等待集成编码组件"
-                    : $"已找到：{found}",
+                    ? "未找到随包 ffmpeg.exe；将使用内置 MJPEG AVI 回退编码（仍可录屏）"
+                    : $"已找到随包 FFmpeg：{Path.GetFileName(found)} · H.264 MP4 可用",
                 IsExtension = false
             };
         }
@@ -217,11 +217,14 @@ public static class CapabilityDetector
     private static string? FindExecutable(string name)
     {
         var appDir = AppContext.BaseDirectory;
-        var local = Path.Combine(appDir, name);
-        if (File.Exists(local)) return local;
-
-        var ffmpegDir = Path.Combine(appDir, "FFmpeg", name);
-        if (File.Exists(ffmpegDir)) return ffmpegDir;
+        // 随包 FFmpeg 的标准位置（与 FfmpegMp4Writer.FindBundledFFmpeg 一致）
+        var candidates = new[]
+        {
+            Path.Combine(appDir, "third_party", "ffmpeg", "bin", name),
+            Path.Combine(appDir, "FFmpeg", name),
+            Path.Combine(appDir, name)
+        };
+        foreach (var c in candidates) if (File.Exists(c)) return c;
 
         var path = Environment.GetEnvironmentVariable("PATH");
         if (string.IsNullOrEmpty(path)) return null;

@@ -93,7 +93,8 @@ internal static class Direct3D11Helper
                 if (obj is IDirect3DDevice device) return device;
                 throw new PlatformNotSupportedException(
                     "无法将 DXGI 设备包装为 WinRT IDirect3DDevice。" +
-                    "此环境可能缺少 GPU 驱动或 DXGI WARP 组件；请在具备硬件加速的 Windows 设备上运行采集。");
+                    "若处于远程桌面会话（如 Todesk/RDP），硬件 D3D11 设备创建可能被系统拒绝；" +
+                    "请在物理机本地会话下运行采集。");
             }
             finally { Marshal.Release(pUnknown); }
         }

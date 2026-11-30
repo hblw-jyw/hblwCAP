@@ -33,6 +33,15 @@ Data/history.db*
 third_party/*
 !third_party/README.md
 
+# 打包产物与临时测试文件
+releases/*
+!releases/.gitkeep
+*.avi
+*.mp4
+ui-preview.png
+test-*.mp4
+test-*.avi
+
 # OS files
 Thumbs.db
 desktop.ini
@@ -41,3 +50,5 @@ desktop.ini
 # WorkBuddy project data is intentionally NOT ignored (see project rule)
 scripts/push_to_github.ps1
 scripts/push_ui.ps1
+scripts/sync.ps1
+scripts/sync-git.ps1

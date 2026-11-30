@@ -1,0 +1,17 @@
+stateDiagram-v2
+    [*] --> IDLE
+    IDLE --> COUNTDOWN: 开始录制
+    COUNTDOWN --> IDLE: 取消
+    COUNTDOWN --> RECORDING: 倒计时结束
+    RECORDING --> PAUSED: 暂停
+    PAUSED --> RECORDING: 恢复
+    RECORDING --> STOPPING: 停止
+    PAUSED --> STOPPING: 停止
+    STOPPING --> FINALIZING: 结束采集
+    FINALIZING --> COMPLETED: 封装校验成功
+    FINALIZING --> RECOVERY: 封装异常
+    RECORDING --> ERROR: 采集/编码错误
+    ERROR --> RECOVERY: 尝试恢复
+    RECOVERY --> COMPLETED: 恢复成功
+    RECOVERY --> IDLE: 保留临时文件并退出
+    COMPLETED --> IDLE

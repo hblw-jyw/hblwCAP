@@ -76,6 +76,15 @@
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Padding" Value="6,2"/>
         </Style>
+        <!-- 禁用态统一视觉：降低不透明度 + 灰度提示 -->
+        <Style x:Key="DisabledHint" TargetType="FrameworkElement">
+            <Style.Triggers>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Opacity" Value="0.4"/>
+                    <Setter Property="ToolTipService.ShowOnDisabled" Value="True"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
     </Window.Resources>
 
     <StackPanel>
@@ -100,8 +109,11 @@
                 </StackPanel>
             </StackPanel>
 
-            <!-- 录制范围 -->
-            <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="12,0">
+            <!-- 录制范围：硬件采集不可用时灰掉并说明原因 -->
+            <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="12,0"
+                        IsEnabled="{Binding ScreenCaptureEnabled}"
+                        ToolTip="{Binding ScreenCaptureReason}"
+                        ToolTipService.ShowOnDisabled="True">
                 <TextBlock Text="录制范围" Style="{StaticResource GroupTitle}"/>
                 <StackPanel Orientation="Horizontal">
                     <ToggleButton Content="{Binding Loc[ScopeFull]}" Style="{StaticResource ScopeButton}"
@@ -113,13 +125,15 @@
                 </StackPanel>
             </StackPanel>
 
-            <!-- 音频区 -->
+            <!-- 音频区：无对应设备时灰掉并说明原因 -->
             <StackPanel Grid.Column="2" VerticalAlignment="Center" Margin="12,0">
                 <TextBlock Text="声音" Style="{StaticResource GroupTitle}"/>
                 <CheckBox Content="{Binding Loc[SystemSound]}" IsChecked="{Binding SystemSound}"
-                          FontSize="12" Margin="0,2"/>
+                          IsEnabled="{Binding SystemSoundEnabled}" ToolTip="{Binding SystemSoundReason}"
+                          ToolTipService.ShowOnDisabled="True" FontSize="12" Margin="0,2"/>
                 <CheckBox Content="{Binding Loc[Microphone]}" IsChecked="{Binding Microphone}"
-                          FontSize="12" Margin="0,2"/>
+                          IsEnabled="{Binding MicrophoneEnabled}" ToolTip="{Binding MicrophoneReason}"
+                          ToolTipService.ShowOnDisabled="True" FontSize="12" Margin="0,2"/>
             </StackPanel>
 
             <!-- 参数区 -->
@@ -138,7 +152,10 @@
             <!-- 主操作区 -->
             <StackPanel Grid.Column="4" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="12,0,0,0">
                 <Button Content="{Binding Loc[StartRecording]}" Style="{StaticResource PrimaryButton}"
-                        Width="150" Height="52" Command="{Binding StartCommand}"/>
+                        Width="150" Height="52" Command="{Binding StartCommand}"
+                        IsEnabled="{Binding CanStartRecording}"
+                        ToolTip="{Binding ScreenCaptureReason}"
+                        ToolTipService.ShowOnDisabled="True"/>
                 <TextBlock Text="{Binding Status}" FontSize="11" Foreground="#64748B"
                            HorizontalAlignment="Center" Margin="0,6,0,0"/>
             </StackPanel>

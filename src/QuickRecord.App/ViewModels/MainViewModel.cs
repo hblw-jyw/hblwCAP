@@ -1,8 +1,10 @@
+using System.IO;
 using System.Linq;
 using System.Windows;
 using System.Windows.Input;
 using QuickRecord.App.Localization;
 using QuickRecord.Capture;
+using QuickRecord.Encoder;
 
 namespace QuickRecord.App.ViewModels;
 
@@ -30,7 +32,8 @@ public sealed class MainViewModel : ViewModelBase
         StartCommand = new RelayCommand(OnStart, () => State == RecordState.Idle);
         ToggleLanguageCommand = new RelayCommand(() => _loc.ToggleLanguage());
         OpenSettingsCommand = new RelayCommand(() => OpenSettings?.Invoke());
-        OpenHistoryCommand = new RelayCommand(() => MessageBox.Show(_loc["NoRecords"]));
+        OpenHistoryCommand = new RelayCommand(() => OpenHistory?.Invoke());
+        OpenFolderCommand = new RelayCommand(() => RecordingService.OpenFolder());
     }
 
     public LocalizationService Loc => _loc;
@@ -101,20 +104,64 @@ public sealed class MainViewModel : ViewModelBase
         private set => SetProperty(ref _captureInfo, value);
     }
 
-    /// <summary>采集诊断：枚举显示器并报告 WGC 支持情况（用户可在真实设备上验证）</summary>
+    private IReadOnlyList<CapabilityResult> _capabilities = Array.Empty<CapabilityResult>();
+    public IReadOnlyList<CapabilityResult> Capabilities => _capabilities;
+
+    // 各功能是否可用（用于灰掉控件）
+    // 屏幕采集以 GDI 保底，任何 Windows 电脑都可用；WGC 硬件加速是扩展。
+    public bool ScreenCaptureEnabled => IsEnabled("gdi");
+    public bool SystemSoundEnabled => IsEnabled("audio-system");
+    public bool MicrophoneEnabled => IsEnabled("audio-mic");
+    public bool EncodingEnabled => IsEnabled("ffmpeg");
+    public bool CanStartRecording => ScreenCaptureEnabled;
+
+    // 灰掉原因（用于 ToolTip）
+    public string ScreenCaptureReason => Reason("gdi");
+    public string SystemSoundReason => Reason("audio-system");
+    public string MicrophoneReason => Reason("audio-mic");
+    public string EncodingReason => Reason("ffmpeg");
+
+    private bool IsEnabled(string key)
+    {
+        var c = _capabilities.FirstOrDefault(x => x.Key == key);
+        return c?.Enabled ?? false;
+    }
+
+    private string Reason(params string[] keys)
+    {
+        var reasons = keys.Select(k => _capabilities.FirstOrDefault(x => x.Key == k))
+            .Where(c => c is { Enabled: false })
+            .Select(c => $"{c!.DisplayName}：{c.Detail}");
+        var text = string.Join("\n", reasons);
+        return string.IsNullOrEmpty(text) ? "当前设备支持此功能" : text;
+    }
+
+    /// <summary>
+    /// 设备能力探测：检测本机支持哪些功能，不支持的在 UI 上灰掉。
+    /// 核心原则：普通 Windows 电脑必须能用核心录屏；高要求功能作为扩展。
+    /// </summary>
     public void RunCaptureDiagnostics()
     {
         try
         {
-            var supported = WgcScreenCapture.IsSupported();
-            var monitors = DisplayEnumerator.EnumerateMonitors();
-            CaptureInfo = supported
-                ? $"WGC 可用 · 显示器 {monitors.Count} 台 · {string.Join(", ", monitors.Select(m => $"{m.Width}x{m.Height}{(m.IsPrimary ? "(主)" : "")}"))}"
-                : "WGC 不可用（需 Win10 1809+）";
+            _capabilities = CapabilityDetector.DetectAll();
+            var disabled = _capabilities.Where(c => !c.Enabled).ToList();
+            CaptureInfo = disabled.Count == 0
+                ? $"设备检查通过 · {_capabilities.Count} 项能力可用"
+                : $"设备检查：{_capabilities.Count - disabled.Count}/{_capabilities.Count} 项可用 · {string.Join("、", disabled.Select(c => c.DisplayName))} 不可用（已在界面灰掉）";
+
+            // 通知所有派生的能力属性刷新
+            foreach (var name in new[]
+            {
+                nameof(ScreenCaptureEnabled), nameof(SystemSoundEnabled), nameof(MicrophoneEnabled),
+                nameof(EncodingEnabled), nameof(CanStartRecording), nameof(ScreenCaptureReason),
+                nameof(SystemSoundReason), nameof(MicrophoneReason), nameof(EncodingReason),
+                nameof(Capabilities)
+            }) OnPropertyChanged(name);
         }
         catch (Exception ex)
         {
-            CaptureInfo = $"采集诊断失败: {ex.Message}";
+            CaptureInfo = $"设备检查失败: {ex.Message}";
         }
     }
 
@@ -122,11 +169,23 @@ public sealed class MainViewModel : ViewModelBase
     public ICommand ToggleLanguageCommand { get; }
     public ICommand OpenSettingsCommand { get; }
     public ICommand OpenHistoryCommand { get; }
+    public ICommand OpenFolderCommand { get; }
+
+    /// <summary>由窗口层注入：打开历史记录窗口</summary>
+    public Action? OpenHistory { get; set; }
 
     /// <summary>由窗口层注入，用于打开设置窗口，避免 ViewModel 依赖具体窗口类型。</summary>
     public Action? OpenSettings { get; set; }
     /// <summary>录制开始后由窗口层显示悬浮栏。</summary>
     public Action? OnRecordingStarted { get; set; }
+
+    private IScreenCapture? _capture;
+    private MjpegAviWriter? _aviWriter;
+    private FfmpegMp4Writer? _ffmpegWriter;
+    private string? _currentRecordingPath;
+    private string _encoderName = "";
+    public double CurrentFps { get; private set; }
+    public int CapturedFrames { get; private set; }
 
     private async void OnStart()
     {
@@ -137,6 +196,53 @@ public sealed class MainViewModel : ViewModelBase
             Status = $"{_loc["Countdown"]} {i}";
             await Task.Delay(1000);
         }
+
+        // 启动真实采集（GDI 兼容路径，任何 Windows 电脑可用）
+        try
+        {
+            var target = DisplayEnumerator.EnumerateMonitors().FirstOrDefault(m => m.IsPrimary);
+            if (target is null) throw new InvalidOperationException("未找到可录制的显示器");
+            _capture = ScreenCaptureFactory.Create();
+            _capture.Initialize(target);
+
+            // 编码器选择：优先随包 FFmpeg（H.264 MP4，效果好），
+            // 缺失时回退纯 C# MJPEG AVI（始终可用，保证核心录屏不中断）。
+            var ffmpeg = FfmpegMp4Writer.FindBundledFFmpeg();
+            if (!string.IsNullOrEmpty(ffmpeg))
+            {
+                _currentRecordingPath = RecordingService.GeneratePath(Scope, "mp4");
+                _ffmpegWriter = new FfmpegMp4Writer(ffmpeg, _currentRecordingPath, _capture.Width, _capture.Height, 30);
+                _encoderName = "H.264 MP4 (FFmpeg)";
+            }
+            else
+            {
+                _currentRecordingPath = RecordingService.GeneratePath(Scope, "avi");
+                _aviWriter = new MjpegAviWriter(_currentRecordingPath, _capture.Width, _capture.Height, 30);
+                _encoderName = "MJPEG AVI (内置回退)";
+            }
+
+            _capture.FrameArrived += (_, frame) =>
+            {
+                CapturedFrames = frame.FrameNumber;
+                CurrentFps = _capture.FramesPerSecond;
+                try
+                {
+                    if (_ffmpegWriter is not null) _ffmpegWriter.WriteFrame(frame.Data);
+                    else _aviWriter?.WriteFrame(frame.Data, frame.Width, frame.Height);
+                }
+                catch { /* 写帧失败不阻断采集，继续下一帧 */ }
+            };
+            _capture.Start();
+            CaptureInfo = $"采集中 · {_capture.ImplementationName} · {_encoderName} · {Path.GetFileName(_currentRecordingPath)}";
+        }
+        catch (Exception ex)
+        {
+            CaptureInfo = $"采集启动失败: {ex.Message}";
+            State = RecordState.Idle;
+            Status = _loc["Idle"];
+            return;
+        }
+
         State = RecordState.Recording;
         Countdown = 0;
         Status = _loc["Recording"];
@@ -151,9 +257,22 @@ public sealed class MainViewModel : ViewModelBase
 
     public void Stop()
     {
+        try { _capture?.Stop(); _capture?.Dispose(); }
+        catch { /* 停止时忽略资源释放异常 */ }
+        _capture = null;
+
+        // 关闭 AVI 封装器（回填头信息、索引），生成可播放文件
+        var savedPath = _currentRecordingPath;
+        try { _aviWriter?.Dispose(); }
+        catch { /* 忽略 */ }
+        _aviWriter = null;
+
         State = RecordState.Idle;
         Status = _loc["Idle"];
         Countdown = 3;
+        if (!string.IsNullOrEmpty(savedPath) && File.Exists(savedPath))
+            CaptureInfo = $"已保存 · {Path.GetFileName(savedPath)} · {new FileInfo(savedPath).Length / 1024 / 1024:F1} MB";
+        RunCaptureDiagnostics();
     }
 }
 

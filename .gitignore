@@ -1,0 +1,42 @@
+# QuickRecord .gitignore
+
+# .NET build output
+bin/
+obj/
+*.user
+*.suo
+.vs/
+.vscode/
+
+# Build & release artifacts
+releases/*
+!releases/.gitkeep
+*.msix
+*.appx
+*.zip
+
+# Runtime data (must not be committed)
+Recordings/
+Temp/
+Logs/
+*.mp4
+*.mkv
+*.log
+
+# Local config with potential PII
+Config/settings.local.json
+Data/history.db*
+*.db-wal
+*.db-shm
+
+# Third-party binaries (fetch/build per M0, never commit redistributables)
+third_party/*
+!third_party/README.md
+
+# OS files
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# WorkBuddy project data is intentionally NOT ignored (see project rule)
+scripts/push_to_github.ps1

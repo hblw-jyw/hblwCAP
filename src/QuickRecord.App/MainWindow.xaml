@@ -106,6 +106,8 @@
                             Command="{Binding OpenSettingsCommand}"/>
                     <Button Content="{Binding Loc[History]}" Style="{StaticResource ToolButton}"
                             Command="{Binding OpenHistoryCommand}"/>
+                    <Button Content="文件夹" Style="{StaticResource ToolButton}"
+                            Command="{Binding OpenFolderCommand}" ToolTip="打开录制文件所在文件夹"/>
                 </StackPanel>
             </StackPanel>
 

@@ -1,7 +1,7 @@
 namespace QuickRecord.Capture;
 
 /// <summary>捕获目标类型</summary>
-public enum CaptureTargetKind { Monitor, Window }
+public enum CaptureTargetKind { Monitor, Window, Region }
 
 /// <summary>
 /// 可捕获目标：显示器或窗口。

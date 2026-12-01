@@ -5,6 +5,7 @@
     <ProjectReference Include="..\QuickRecord.Capture\QuickRecord.Capture.csproj" />
     <ProjectReference Include="..\QuickRecord.Audio\QuickRecord.Audio.csproj" />
     <ProjectReference Include="..\QuickRecord.Encoder\QuickRecord.Encoder.csproj" />
+    <ProjectReference Include="..\QuickRecord.Video\QuickRecord.Video.csproj" />
     <ProjectReference Include="..\QuickRecord.Infrastructure\QuickRecord.Infrastructure.csproj" />
   </ItemGroup>
 

@@ -247,8 +247,25 @@ public sealed class MainViewModel : ViewModelBase
         // 启动真实采集（GDI 兼容路径，任何 Windows 电脑可用）
         try
         {
-            var target = DisplayEnumerator.EnumerateMonitors().FirstOrDefault(m => m.IsPrimary);
-            if (target is null) throw new InvalidOperationException("未找到可录制的显示器");
+            var monitor = DisplayEnumerator.EnumerateMonitors().FirstOrDefault(m => m.IsPrimary);
+            if (monitor is null) throw new InvalidOperationException("未找到可录制的显示器");
+
+            // 按用户选择的录制范围构造目标
+            CaptureTarget target = Scope switch
+            {
+                "Window" => DisplayEnumerator.EnumerateWindows().FirstOrDefault() ?? monitor,
+                "Region" => new CaptureTarget
+                {
+                    Kind = CaptureTargetKind.Region,
+                    Name = "自定义区域",
+                    Handle = IntPtr.Zero,
+                    Left = monitor.Left + monitor.Width / 10,
+                    Top = monitor.Top + monitor.Height / 10,
+                    Width = monitor.Width * 8 / 10,
+                    Height = monitor.Height * 8 / 10
+                },
+                _ => monitor
+            };
             _capture = ScreenCaptureFactory.Create();
             _capture.Initialize(target);
 

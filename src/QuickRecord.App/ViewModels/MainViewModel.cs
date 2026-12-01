@@ -35,6 +35,19 @@ public sealed class MainViewModel : ViewModelBase
         OpenSettingsCommand = new RelayCommand(() => OpenSettings?.Invoke());
         OpenHistoryCommand = new RelayCommand(() => OpenHistory?.Invoke());
         OpenFolderCommand = new RelayCommand(() => RecordingService.OpenFolder());
+        OpenEditorCommand = new RelayCommand(() => OpenEditor?.Invoke());
+        OpenLastCommand = new RelayCommand(() =>
+        {
+            if (LastRecording is null) return;
+            try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(LastRecording.Path) { UseShellExecute = true }); }
+            catch { /* 文件可能已被移动 */ }
+        });
+        EditLastCommand = new RelayCommand(() =>
+        {
+            if (LastRecording is null) return;
+            OpenEditorForFile?.Invoke(LastRecording.Path);
+        });
+        DismissLastCommand = new RelayCommand(() => LastRecording = null);
     }
 
     public LocalizationService Loc => _loc;
@@ -186,9 +199,27 @@ public sealed class MainViewModel : ViewModelBase
     public ICommand OpenSettingsCommand { get; }
     public ICommand OpenHistoryCommand { get; }
     public ICommand OpenFolderCommand { get; }
+    public ICommand OpenEditorCommand { get; }
+
+    // ---- 录制完成闭环 ----
+    private RecordingResult? _lastRecording;
+    public RecordingResult? LastRecording
+    {
+        get => _lastRecording;
+        private set { SetProperty(ref _lastRecording, value); OnPropertyChanged(nameof(HasLastRecording)); }
+    }
+    public bool HasLastRecording => _lastRecording is not null;
+
+    public ICommand OpenLastCommand { get; }
+    public ICommand EditLastCommand { get; }
+    public ICommand DismissLastCommand { get; }
 
     /// <summary>由窗口层注入：打开历史记录窗口</summary>
     public Action? OpenHistory { get; set; }
+    /// <summary>由窗口层注入：打开视频剪辑窗口</summary>
+    public Action? OpenEditor { get; set; }
+    /// <summary>由窗口层注入：打开剪辑窗口并载入指定文件</summary>
+    public Action<string>? OpenEditorForFile { get; set; }
 
     /// <summary>由窗口层注入，用于打开设置窗口，避免 ViewModel 依赖具体窗口类型。</summary>
     public Action? OpenSettings { get; set; }
@@ -305,12 +336,33 @@ public sealed class MainViewModel : ViewModelBase
         if (!string.IsNullOrEmpty(savedPath) && File.Exists(savedPath))
         {
             var size = new FileInfo(savedPath).Length;
-            CaptureInfo = size > 0
-                ? $"已保存 · {Path.GetFileName(savedPath)} · {size / 1024 / 1024.0:F1} MB"
-                : $"保存失败 · {Path.GetFileName(savedPath)} 为空";
+            if (size > 0)
+            {
+                // 录制完成闭环：记录结果，UI 显示内联操作条（打开/剪辑/文件夹）
+                LastRecording = new RecordingResult
+                {
+                    Path = savedPath,
+                    FileName = Path.GetFileName(savedPath),
+                    SizeText = $"{size / 1024 / 1024.0:F1} MB"
+                };
+                Status = "✓ 已保存";
+            }
+            else
+            {
+                Status = "保存失败";
+                CaptureInfo = $"保存失败 · {Path.GetFileName(savedPath)} 为空";
+            }
         }
         RunCaptureDiagnostics();
     }
+}
+
+/// <summary>录制完成结果，用于主界面内联操作条</summary>
+public sealed class RecordingResult
+{
+    public required string Path { get; init; }
+    public required string FileName { get; init; }
+    public required string SizeText { get; init; }
 }
 
 public enum RecordState { Idle, Countdown, Recording, Paused }

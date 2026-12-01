@@ -56,28 +56,40 @@ public sealed class FfmpegMp4Writer : IDisposable
         _ = _process.StandardError.ReadToEndAsync();
     }
 
+    private readonly object _writeLock = new();
+
     public void WriteFrame(byte[] bgra)
     {
-        if (_disposed) throw new ObjectDisposedException(nameof(FfmpegMp4Writer));
-        var expected = _width * _height * 4;
-        if (bgra.Length < expected) throw new ArgumentException("帧数据长度不足", nameof(bgra));
-        _stdin.Write(bgra, 0, expected);
+        lock (_writeLock)
+        {
+            if (_disposed) return; // 停止后丢弃迟到帧，不抛异常打断采集线程
+            var expected = _width * _height * 4;
+            if (bgra.Length < expected) throw new ArgumentException("帧数据长度不足", nameof(bgra));
+            _stdin.Write(bgra, 0, expected);
+        }
     }
 
     public void Dispose()
     {
-        if (_disposed) return;
-        _disposed = true;
-        try
+        lock (_writeLock)
         {
-            _stdin.Flush();
-            _stdin.Close();
-            if (!_process.WaitForExit(10_000)) _process.Kill();
-        }
-        catch { /* 忽略关闭异常 */ }
-        finally
-        {
-            _process.Dispose();
+            if (_disposed) return;
+            _disposed = true;
+            try
+            {
+                // 关闭 stdin 通知 ffmpeg 输入结束，它会写入 MP4 尾部 moov 索引后正常退出。
+                // 必须等待其正常退出；超时 Kill 会产生损坏文件。
+                _stdin.Flush();
+                _stdin.Close();
+                // 等待 ffmpeg 写完 moov 索引并正常退出（这是文件可播放的关键）
+                _process.WaitForExit(30_000);
+            }
+            catch { /* 忽略关闭异常 */ }
+            finally
+            {
+                // 仅在进程已退出时释放对象；未退出则让其自然完成，避免中途杀掉产生坏文件
+                if (_process.HasExited) _process.Dispose();
+            }
         }
     }
 

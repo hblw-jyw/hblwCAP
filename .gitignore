@@ -52,3 +52,4 @@ scripts/push_to_github.ps1
 scripts/push_ui.ps1
 scripts/sync.ps1
 scripts/sync-git.ps1
+ui-final.png

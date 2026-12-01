@@ -30,6 +30,7 @@ public sealed class MainViewModel : ViewModelBase
         _loc = localization;
         _status = _loc["Idle"];
         StartCommand = new RelayCommand(OnStart, () => State == RecordState.Idle);
+        StopCommand = new RelayCommand(Stop, () => State is RecordState.Recording or RecordState.Paused);
         ToggleLanguageCommand = new RelayCommand(() => _loc.ToggleLanguage());
         OpenSettingsCommand = new RelayCommand(() => OpenSettings?.Invoke());
         OpenHistoryCommand = new RelayCommand(() => OpenHistory?.Invoke());
@@ -41,10 +42,23 @@ public sealed class MainViewModel : ViewModelBase
     public RecordState State
     {
         get => _state;
-        private set { SetProperty(ref _state, value); OnPropertyChanged(nameof(CanStart)); }
+        private set
+        {
+            SetProperty(ref _state, value);
+            OnPropertyChanged(nameof(CanStart));
+            OnPropertyChanged(nameof(CanStartRecording));
+            OnPropertyChanged(nameof(MainButtonText));
+            OnPropertyChanged(nameof(MainButtonIsStop));
+            OnPropertyChanged(nameof(MainCommand));
+        }
     }
 
     public bool CanStart => State == RecordState.Idle;
+    public bool MainButtonIsStop => State is RecordState.Recording or RecordState.Paused;
+    public string MainButtonText => MainButtonIsStop ? _loc["Stop"] : _loc["StartRecording"];
+
+    /// <summary>主按钮根据状态在"开始录制"与"停止录制"间切换命令</summary>
+    public ICommand MainCommand => MainButtonIsStop ? StopCommand : StartCommand;
 
     public string Scope
     {
@@ -113,7 +127,8 @@ public sealed class MainViewModel : ViewModelBase
     public bool SystemSoundEnabled => IsEnabled("audio-system");
     public bool MicrophoneEnabled => IsEnabled("audio-mic");
     public bool EncodingEnabled => IsEnabled("ffmpeg");
-    public bool CanStartRecording => ScreenCaptureEnabled;
+    // 按钮可点条件：能力支持且不在倒计时中（录制中可点=停止）
+    public bool CanStartRecording => ScreenCaptureEnabled && State != RecordState.Countdown;
 
     // 灰掉原因（用于 ToolTip）
     public string ScreenCaptureReason => Reason("gdi");
@@ -166,6 +181,7 @@ public sealed class MainViewModel : ViewModelBase
     }
 
     public ICommand StartCommand { get; }
+    public ICommand StopCommand { get; }
     public ICommand ToggleLanguageCommand { get; }
     public ICommand OpenSettingsCommand { get; }
     public ICommand OpenHistoryCommand { get; }
@@ -257,21 +273,42 @@ public sealed class MainViewModel : ViewModelBase
 
     public void Stop()
     {
+        // 先停采集，避免停止后仍有帧写入编码器
         try { _capture?.Stop(); _capture?.Dispose(); }
         catch { /* 停止时忽略资源释放异常 */ }
         _capture = null;
 
-        // 关闭 AVI 封装器（回填头信息、索引），生成可播放文件
+        // 关键：必须关闭对应的编码器，否则 FFmpeg 进程不会写入 MP4 尾部的 moov 索引，
+        // 文件会损坏打不开。AVI writer 同理需要回填索引。
         var savedPath = _currentRecordingPath;
-        try { _aviWriter?.Dispose(); }
-        catch { /* 忽略 */ }
-        _aviWriter = null;
+        try
+        {
+            if (_ffmpegWriter is not null)
+            {
+                _ffmpegWriter.Dispose(); // 关闭 stdin，等待 ffmpeg 写完 moov
+                _ffmpegWriter = null;
+            }
+            if (_aviWriter is not null)
+            {
+                _aviWriter.Dispose();    // 回填 AVI 索引
+                _aviWriter = null;
+            }
+        }
+        catch (Exception ex)
+        {
+            CaptureInfo = $"保存文件时出错: {ex.Message}";
+        }
 
         State = RecordState.Idle;
         Status = _loc["Idle"];
         Countdown = 3;
         if (!string.IsNullOrEmpty(savedPath) && File.Exists(savedPath))
-            CaptureInfo = $"已保存 · {Path.GetFileName(savedPath)} · {new FileInfo(savedPath).Length / 1024 / 1024:F1} MB";
+        {
+            var size = new FileInfo(savedPath).Length;
+            CaptureInfo = size > 0
+                ? $"已保存 · {Path.GetFileName(savedPath)} · {size / 1024 / 1024.0:F1} MB"
+                : $"保存失败 · {Path.GetFileName(savedPath)} 为空";
+        }
         RunCaptureDiagnostics();
     }
 }

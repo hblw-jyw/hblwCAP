@@ -16,6 +16,16 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+
+        // 窗口图标：从程序目录加载（exe 图标由 ApplicationIcon 设置）
+        try
+        {
+            var iconPath = System.IO.Path.Combine(AppContext.BaseDirectory, "app-icon.ico");
+            if (System.IO.File.Exists(iconPath))
+                Icon = new System.Windows.Media.Imaging.BitmapImage(new Uri(iconPath));
+        }
+        catch { /* 图标加载失败不影响运行 */ }
+
         _loc = new LocalizationService();
         _vm = new MainViewModel(_loc);
         _vm.OpenSettings = () => new SettingsWindow(_loc, _vm.Capabilities) { Owner = this }.ShowDialog();

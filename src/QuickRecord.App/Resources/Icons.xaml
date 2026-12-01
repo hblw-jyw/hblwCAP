@@ -1,0 +1,30 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- 统一线性图标：16x16 画布，1.4 描边，currentColor 语义通过各控件前景色继承 -->
+    <Geometry x:Key="IconSettings">M 6.6,1.5 L 9.4,1.5 L 9.8,3.4 C 10.5,3.6 11.1,4 11.7,4.4 L 13.4,3.6 L 14.8,6 L 13.4,7.3 C 13.5,8 13.5,8.7 13.4,9.4 L 14.8,10.7 L 13.4,13.1 L 11.7,12.3 C 11.1,12.7 10.5,13.1 9.8,13.3 L 9.4,15.2 L 6.6,15.2 L 6.2,13.3 C 5.5,13.1 4.9,12.7 4.3,12.3 L 2.6,13.1 L 1.2,10.7 L 2.6,9.4 C 2.5,8.7 2.5,8 2.6,7.3 L 1.2,6 L 2.6,3.6 L 4.3,4.4 C 4.9,4 5.5,3.6 6.2,3.4 Z M 8,6 A 2,2 0 1 0 8,10 A 2,2 0 1 0 8,6 Z</Geometry>
+    <Geometry x:Key="IconHistory">M 8,2 A 6,6 0 1 0 8,14 A 6,6 0 1 0 8,2 Z M 8,4.5 L 8,8.2 L 10.8,9.8</Geometry>
+    <Geometry x:Key="IconFolder">M 1.5,4 L 6,4 L 7.5,6 L 14.5,6 L 14.5,13 L 1.5,13 Z</Geometry>
+    <Geometry x:Key="IconFullscreen">M 2,3 L 14,3 L 14,11 L 2,11 Z M 5.5,14 L 10.5,14 M 8,11 L 8,14</Geometry>
+    <Geometry x:Key="IconRegion">M 2,3 L 14,3 L 14,13 L 2,13 Z M 2,6.5 L 14,6.5 M 6.5,3 L 6.5,13</Geometry>
+    <Geometry x:Key="IconWindow">M 2,3 L 14,3 L 14,13 L 2,13 Z M 2,5.5 L 14,5.5 M 3.6,4.2 L 3.6,4.2</Geometry>
+    <Geometry x:Key="IconSpeaker">M 2.5,6 L 4.5,6 L 7.5,3.5 L 7.5,12.5 L 4.5,10 L 2.5,10 Z M 10,6 C 10.8,7 10.8,9 10,10 M 12,4.3 C 13.4,6 13.4,10 12,11.7</Geometry>
+    <Geometry x:Key="IconMic">M 6,2 L 10,2 L 10,8.5 A 2,2 0 0 1 6,8.5 Z M 4,8 A 4,4 0 0 0 12,8 M 8,12 L 8,14 M 6,14 L 10,14</Geometry>
+    <Geometry x:Key="IconMouse">M 8,1.5 A 3,3 0 0 0 5,4.5 L 5,8 A 3,3 0 0 0 11,8 L 11,4.5 A 3,3 0 0 0 8,1.5 Z M 3.5,8 A 4.5,4.5 0 0 0 12.5,8 M 8,12.5 L 8,14.5</Geometry>
+    <Geometry x:Key="IconClose">M 4,4 L 12,12 M 12,4 L 4,12</Geometry>
+    <Geometry x:Key="IconScissors">M 4,3 A 2,2 0 1 0 4,7 A 2,2 0 1 0 4,3 Z M 4,9 A 2,2 0 1 0 4,13 A 2,2 0 1 0 4,9 Z M 5.8,6 L 13,13 M 5.8,10 L 13,3</Geometry>
+
+    <!-- 图标样式：统一 14x14，1.4 描边，继承前景色 -->
+    <Style x:Key="IconStyle" TargetType="Path">
+        <Setter Property="Width" Value="14"/>
+        <Setter Property="Height" Value="14"/>
+        <Setter Property="Stretch" Value="Uniform"/>
+        <Setter Property="Stroke" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType=FrameworkElement}}"/>
+        <Setter Property="StrokeThickness" Value="1.4"/>
+        <Setter Property="Fill" Value="Transparent"/>
+        <Setter Property="StrokeLineJoin" Value="Round"/>
+        <Setter Property="StrokeStartLineCap" Value="Round"/>
+        <Setter Property="StrokeEndLineCap" Value="Round"/>
+        <Setter Property="SnapsToDevicePixels" Value="True"/>
+    </Style>
+</ResourceDictionary>

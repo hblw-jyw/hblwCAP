@@ -1,3 +1,5 @@
+using System.ComponentModel;
+using System.Diagnostics;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Threading;
@@ -10,12 +12,12 @@ namespace QuickRecord.App;
 /// 录制中悬浮控制栏：可拖动、显示计时、暂停/截图/结束。
 /// 注意：真正录制时需设置 WDA_EXCLUDEFROMCAPTURE 防止进入画面（M4 验证）。
 /// </summary>
-public partial class FloatingControl : Window
+public partial class FloatingControl : Window, INotifyPropertyChanged
 {
     private readonly LocalizationService _loc;
     private readonly MainViewModel _vm;
     private readonly DispatcherTimer _timer;
-    private TimeSpan _elapsed = TimeSpan.Zero;
+    private readonly Stopwatch _elapsedWatch = new();
 
     public FloatingControl(LocalizationService loc, MainViewModel vm)
     {
@@ -24,17 +26,19 @@ public partial class FloatingControl : Window
         _vm = vm;
         DataContext = this;
 
-        _timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
+        _elapsedWatch.Start();
+        // 250ms 刷新，计时更顺滑；暂停时不累计（由 _vm.State 控制）
+        _timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(250) };
         _timer.Tick += (_, _) =>
         {
-            if (_vm.State == RecordState.Recording) _elapsed += TimeSpan.FromSeconds(1);
             OnPropertyChanged(nameof(Elapsed));
             OnPropertyChanged(nameof(FrameInfo));
         };
         _timer.Start();
     }
 
-    public string Elapsed => $"{_elapsed:hh\\:mm\\:ss}";
+    // 用 Stopwatch 实际经过时间，不再依赖 tick 累加，避免丢 tick 导致计时不准
+    public string Elapsed => $"{_elapsedWatch.Elapsed:hh\\:mm\\:ss}";
     public string PauseLabel => _vm.State == RecordState.Paused ? _loc["Resume"] : _loc["Pause"];
     public string FrameInfo => $"{_vm.CurrentFps:F0} FPS · {_vm.CapturedFrames} 帧";
 
@@ -43,6 +47,8 @@ public partial class FloatingControl : Window
     private void Pause_Click(object sender, RoutedEventArgs e)
     {
         _vm.Pause();
+        if (_vm.State == RecordState.Paused) _elapsedWatch.Stop();
+        else _elapsedWatch.Start();
         OnPropertyChanged(nameof(PauseLabel));
     }
 
@@ -56,7 +62,7 @@ public partial class FloatingControl : Window
         Close();
     }
 
-    public event System.ComponentModel.PropertyChangedEventHandler? PropertyChanged;
+    public event PropertyChangedEventHandler? PropertyChanged;
     private void OnPropertyChanged(string name) =>
-        PropertyChanged?.Invoke(this, new System.ComponentModel.PropertyChangedEventArgs(name));
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
 }

@@ -6,68 +6,80 @@
 <title>QuickRecord UI design</title>
 <style>
 :root{
-  --page:#EDEDEA; --win:#FFFFFF; --border:#E2E2DD; --divider:#EEEEEA;
-  --ink:#1A1A18; --ink2:#5F5F5A; --ink3:#9B9B94;
-  --red:#E5484D; --red-d:#C7363B; --chip:#F7F7F4; --chip-b:#E4E4DE;
+  --bg1:#E8D9C8; --bg2:#D9C4B0; --bg3:#C4AE98;
+  --glass:rgba(255,252,248,.62); --glass-brd:rgba(255,255,255,.7);
+  --ink:#2B231D; --ink2:#6B5C50; --ink3:#A08E7E;
+  --red:#D9483F; --red-d:#BF3730; --amber:#B8865B;
+  --chip:rgba(255,255,255,.5); --chip-brd:rgba(160,142,126,.28);
   --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--page);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);padding:44px 28px;-webkit-font-smoothing:antialiased}
-.stage{max-width:1000px;margin:0 auto}
-.stage-label{font-size:11px;color:var(--ink3);letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px;font-weight:600}
-.window{background:var(--win);border:1px solid var(--border);border-radius:12px;box-shadow:0 10px 30px rgba(20,20,18,.07),0 2px 6px rgba(20,20,18,.04);overflow:hidden;margin-bottom:38px}
-.row{display:flex;align-items:stretch;padding:20px 24px;gap:0}
-.cell{padding:0 22px;display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--divider)}
-.cell:first-child{padding-left:0}
-.cell:last-child{border-right:none;padding-right:0}
-.brand{width:170px;flex:none}
-.brand-top{display:flex;align-items:center;gap:10px}
-.logo{width:28px;height:28px;flex:none}
-.product{font-size:15px;font-weight:600;letter-spacing:-.02em}
-.ver{font-size:9px;color:var(--ink3);font-family:var(--mono);margin-top:1px}
-.links{display:flex;align-items:center;gap:6px;margin-top:13px}
-.link{font-size:11px;color:var(--ink2);background:none;border:none;cursor:pointer;padding:2px 3px;font-family:inherit;border-radius:4px}
-.link:hover{color:var(--ink);background:var(--chip)}
-.sep-dot{color:var(--border);font-size:10px}
-.lbl{font-size:9px;font-weight:600;color:var(--ink3);letter-spacing:.1em;text-transform:uppercase;margin-bottom:9px}
-.scope{width:212px;flex:none}
-.seg{display:flex;gap:5px}
-.seg button{flex:1;height:34px;background:var(--chip);border:1px solid var(--chip-b);border-radius:7px;display:flex;align-items:center;justify-content:center;gap:5px;font-size:11px;color:var(--ink2);cursor:pointer;font-family:inherit;transition:.15s}
-.seg button svg{width:14px;height:14px}
-.seg button:hover{border-color:var(--ink3)}
-.seg button.on{background:var(--win);border-color:var(--ink);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.06);font-weight:500}
-.audio{width:148px;flex:none;gap:7px}
-.tog{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--ink2);cursor:pointer}
-.tog svg{width:15px;height:15px;color:var(--ink3)}
-.tog .box{width:14px;height:14px;border:1px solid var(--chip-b);border-radius:3px;background:var(--win);margin-left:auto;display:flex;align-items:center;justify-content:center;flex:none}
-.tog.checked .box{background:var(--ink);border-color:var(--ink)}
-.tog.checked .box:after{content:"";width:7px;height:4px;border-left:1.5px solid #fff;border-bottom:1.5px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
-.quality{width:182px;flex:none;gap:7px}
-.sels{display:flex;gap:6px}
-.sels select{height:29px;border:1px solid var(--chip-b);border-radius:6px;background:var(--chip);font-size:11px;color:var(--ink);padding:0 8px;font-family:inherit;cursor:pointer;min-width:0;flex:1}
-.action{margin-left:auto;flex:none;width:180px;align-items:flex-end;text-align:right;gap:8px}
-.rec{height:42px;width:170px;border-radius:8px;background:var(--red);color:#fff;border:none;display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;transition:.15s}
-.rec:hover{background:var(--red-d)}
-.rec svg{width:14px;height:14px}
-.rec.stop{background:var(--ink)}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);padding:36px 28px;min-height:100vh;
+  background:linear-gradient(135deg,var(--bg1) 0%,var(--bg2) 48%,var(--bg3) 100%);-webkit-font-smoothing:antialiased}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 18% 22%,rgba(255,248,235,.9) 0,transparent 38%),radial-gradient(circle at 82% 78%,rgba(196,150,110,.35) 0,transparent 42%)}
+.stage{max-width:1000px;margin:0 auto;position:relative}
+.stage-label{font-size:10px;color:#6B5847;letter-spacing:.14em;text-transform:uppercase;margin:0 0 9px 4px;font-weight:600}
+.window{border-radius:16px;background:var(--glass);border:1px solid var(--glass-brd);
+  -webkit-backdrop-filter:blur(24px) saturate(1.4);backdrop-filter:blur(24px) saturate(1.4);
+  box-shadow:0 16px 48px rgba(90,62,40,.22),0 3px 10px rgba(90,62,40,.1),inset 0 1px 0 rgba(255,255,255,.9);
+  margin-bottom:30px;overflow:hidden}
+.window.dim{-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2)}
+.row{display:flex;align-items:stretch;padding:14px 18px;gap:0}
+.cell{padding:0 16px;display:flex;flex-direction:column;justify-content:center;border-right:1px solid rgba(160,142,126,.16)}
+.cell:first-child{padding-left:2px}
+.cell:last-child{border-right:none;padding-right:2px}
+.brand{width:158px;flex:none}
+.brand-top{display:flex;align-items:center;gap:8px}
+.logo{width:25px;height:25px;flex:none;filter:drop-shadow(0 2px 4px rgba(217,72,63,.3))}
+.product{font-size:14px;font-weight:600;letter-spacing:-.02em}
+.ver{font-size:9px;color:var(--ink3);font-family:var(--mono);margin-top:0}
+.links{display:flex;align-items:center;gap:4px;margin-top:9px}
+.link{font-size:10px;color:var(--ink2);background:none;border:none;cursor:pointer;padding:2px 3px;font-family:inherit;border-radius:4px}
+.link:hover{color:var(--ink);background:rgba(255,255,255,.5)}
+.sep-dot{color:var(--chip-brd);font-size:9px}
+.lbl{font-size:9px;font-weight:600;color:var(--ink3);letter-spacing:.09em;text-transform:uppercase;margin-bottom:7px}
+.scope{width:196px;flex:none}
+.seg{display:flex;gap:4px}
+.seg button{flex:1;height:30px;background:var(--chip);border:1px solid var(--chip-brd);border-radius:7px;display:flex;align-items:center;justify-content:center;gap:4px;font-size:10px;color:var(--ink2);cursor:pointer;font-family:inherit;transition:.16s;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.seg button svg{width:13px;height:13px}
+.seg button:hover{border-color:var(--ink3);background:rgba(255,255,255,.7)}
+.seg button.on{background:rgba(255,255,255,.92);border-color:rgba(184,134,91,.75);color:var(--ink);box-shadow:0 2px 6px rgba(120,88,60,.14);font-weight:500}
+.audio{width:136px;flex:none;gap:5px}
+.tog{display:flex;align-items:center;gap:6px;font-size:10px;color:var(--ink2);cursor:pointer}
+.tog svg{width:14px;height:14px;color:var(--ink3)}
+.tog .box{width:13px;height:13px;border:1px solid var(--chip-brd);border-radius:3px;background:rgba(255,255,255,.55);margin-left:auto;display:flex;align-items:center;justify-content:center;flex:none}
+.tog.checked .box{background:var(--amber);border-color:var(--amber)}
+.tog.checked .box:after{content:"";width:6px;height:3px;border-left:1.5px solid #fff;border-bottom:1.5px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.quality{width:170px;flex:none;gap:5px}
+.sels{display:flex;gap:5px}
+.sels select{height:27px;border:1px solid var(--chip-brd);border-radius:6px;background:rgba(255,255,255,.55);font-size:10px;color:var(--ink);padding:0 6px;font-family:inherit;cursor:pointer;min-width:0;flex:1;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.action{margin-left:auto;flex:none;width:172px;align-items:flex-end;text-align:right;gap:7px}
+.rec{height:38px;width:164px;border-radius:9px;background:var(--red);color:#fff;border:none;display:flex;align-items:center;justify-content:center;gap:7px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;transition:.16s;
+  box-shadow:0 6px 16px rgba(217,72,63,.32),inset 0 1px 0 rgba(255,255,255,.24)}
+.rec:hover{background:var(--red-d);transform:translateY(-1px);box-shadow:0 8px 20px rgba(217,72,63,.38)}
+.rec svg{width:13px;height:13px}
+.rec.stop{background:var(--ink);box-shadow:0 6px 16px rgba(43,35,29,.3)}
 .rec.stop:hover{background:#000}
-.status{font-size:10px;color:var(--ink3);font-family:var(--mono)}
-.status b{color:var(--ink2);font-weight:500}
+.status{font-size:9px;color:var(--ink2);font-family:var(--mono)}
+.status b{color:var(--ink);font-weight:500}
 .recording .status b{color:var(--red)}
-.pulse{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--red);margin-right:5px;animation:p 1.6s infinite}
+.pulse{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--red);margin-right:5px;animation:p 1.6s infinite}
 @keyframes p{0%,100%{opacity:1}50%{opacity:.3}}
-.hint{font-size:11px;color:var(--ink3);line-height:1.7;margin-top:-16px;margin-bottom:26px}
+.hint{font-size:10px;color:#5E4C3C;line-height:1.6;margin:-14px 0 24px 4px;max-width:600px}
 </style>
 </head>
 <body>
 <div class="stage">
 
-<div class="stage-label">Ready state</div>
+<div class="stage-label">Ready state · warm frosted glass</div>
 <div class="window">
   <div class="row">
     <div class="cell brand">
       <div class="brand-top">
-        <svg class="logo" viewBox="0 0 16 16" fill="none" stroke="#1A1A18" stroke-width="1.4"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.2" fill="#E5484D" stroke="none"/></svg>
+        <svg class="logo" viewBox="0 0 16 16" fill="none" stroke="#2B231D" stroke-width="1.4"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.2" fill="#D9483F" stroke="none"/></svg>
         <div><div class="product">QuickRecord</div><div class="ver">v1.0 · offline</div></div>
       </div>
       <div class="links">
@@ -92,7 +104,7 @@ body{background:var(--page);font-family:-apple-system,BlinkMacSystemFont,"Segoe 
     <div class="cell quality">
       <div class="lbl">Quality</div>
       <div class="sels"><select><option>1080P</option><option>720P</option><option>1440P</option></select><select><option>30 fps</option><option>60 fps</option></select></div>
-      <div class="tog checked" style="margin-top:9px"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1.5a3 3 0 0 0-3 3v3a3 3 0 0 0 6 0v-3a3 3 0 0 0-3-3zM3.5 8a4.5 4.5 0 0 0 9 0M8 12.5v2"/></svg>鼠标效果<span class="box"></span></div>
+      <div class="tog checked" style="margin-top:7px"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1.5a3 3 0 0 0-3 3v3a3 3 0 0 0 6 0v-3a3 3 0 0 0-3-3zM3.5 8a4.5 4.5 0 0 0 9 0M8 12.5v2"/></svg>鼠标效果<span class="box"></span></div>
     </div>
     <div class="cell action">
       <button class="rec"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="4.5" fill="currentColor"/></svg>开始录制</button>
@@ -101,14 +113,14 @@ body{background:var(--page);font-family:-apple-system,BlinkMacSystemFont,"Segoe 
   </div>
 </div>
 
-<div class="hint">克制的设计：单色强调、1px 边框、线性图标、精准排版。没有渐变、没有发光、没有玻璃拟态。</div>
+<div class="hint">暖色毛玻璃：半透明暖白面板 + 背景模糊 + 细高光边 + 分层柔和投影。紧凑间距，图标统一线性描边。</div>
 
 <div class="stage-label">Recording state</div>
 <div class="window recording">
   <div class="row">
     <div class="cell brand">
       <div class="brand-top">
-        <svg class="logo" viewBox="0 0 16 16" fill="none" stroke="#1A1A18" stroke-width="1.4"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.2" fill="#E5484D" stroke="none"/></svg>
+        <svg class="logo" viewBox="0 0 16 16" fill="none" stroke="#2B231D" stroke-width="1.4"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.2" fill="#D9483F" stroke="none"/></svg>
         <div><div class="product">QuickRecord</div><div class="ver">v1.0 · offline</div></div>
       </div>
       <div class="links"><button class="link">Settings</button><span class="sep-dot">·</span><button class="link">History</button><span class="sep-dot">·</span><button class="link">Folder</button></div>
@@ -129,11 +141,11 @@ body{background:var(--page);font-family:-apple-system,BlinkMacSystemFont,"Segoe 
     <div class="cell quality">
       <div class="lbl">Quality</div>
       <div class="sels"><select><option>1080P</option></select><select><option>30 fps</option></select></div>
-      <div class="tog checked" style="margin-top:9px"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1.5a3 3 0 0 0-3 3v3a3 3 0 0 0 6 0v-3a3 3 0 0 0-3-3zM3.5 8a4.5 4.5 0 0 0 9 0M8 12.5v2"/></svg>鼠标效果<span class="box"></span></div>
+      <div class="tog checked" style="margin-top:7px"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1.5a3 3 0 0 0-3 3v3a3 3 0 0 0 6 0v-3a3 3 0 0 0-3-3zM3.5 8a4.5 4.5 0 0 0 9 0M8 12.5v2"/></svg>鼠标效果<span class="box"></span></div>
     </div>
     <div class="cell action">
       <button class="rec stop"><svg viewBox="0 0 16 16"><rect x="4" y="4" width="8" height="8" rx="1" fill="currentColor"/></svg>停止录制</button>
-      <div class="status"><span class="pulse"></span><b>00:42</b> · H.264 MP4 · 30 fps</div>
+      <div class="status"><span class="pulse"></span><b>00:42</b> · H.264 · 30 fps</div>
     </div>
   </div>
 </div>

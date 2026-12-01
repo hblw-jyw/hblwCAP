@@ -1,5 +1,7 @@
 ﻿using System.Windows;
 using System.Windows.Controls.Primitives;
+using System.Windows.Input;
+using QuickRecord.App.Interop;
 using QuickRecord.App.Localization;
 using QuickRecord.App.ViewModels;
 
@@ -30,10 +32,24 @@ public partial class MainWindow : Window
         _vm = new MainViewModel(_loc);
         _vm.OpenSettings = () => new SettingsWindow(_loc, _vm.Capabilities) { Owner = this }.ShowDialog();
         _vm.OpenHistory = () => new HistoryWindow { Owner = this }.ShowDialog();
+        _vm.OpenEditor = () => new VideoEditorWindow { Owner = this }.ShowDialog();
+        _vm.OpenEditorForFile = path => new VideoEditorWindow(path) { Owner = this }.ShowDialog();
         _vm.OnRecordingStarted = () => new FloatingControl(_loc, _vm).Show();
         DataContext = _vm;
-        Loaded += (_, _) => _vm.RunCaptureDiagnostics();
+        Loaded += (_, _) =>
+        {
+            _vm.RunCaptureDiagnostics();
+            // 启用系统级 Acrylic 毛玻璃（暖色着色，失败则回退到 XAML 半透明背景）
+            WindowEffects.EnableAcrylic(this, 0x28FAF3EC);
+        };
+        KeyDown += (_, e) => { if (e.Key == Key.Escape) Close(); };
     }
+
+    private void Window_MouseLeftButtonDown(object sender, MouseButtonEventArgs e) => DragMove();
+
+    private void Minimize_Click(object sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;
+
+    private void Close_Click(object sender, RoutedEventArgs e) => Close();
 
     private void Scope_Checked(object sender, RoutedEventArgs e)
     {

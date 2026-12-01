@@ -25,6 +25,7 @@ public sealed class GdiScreenCapture : IScreenCapture
     private bool _disposed;
     private bool _ownsSourceDc;
     private IntPtr _sourceHwnd;
+    private int _srcX, _srcY; // 区域裁剪偏移
 
     public string ImplementationName => "GDI 兼容采集";
     public int Width => _width;
@@ -77,12 +78,20 @@ public sealed class GdiScreenCapture : IScreenCapture
         _width = target.Width;
         _height = target.Height;
 
-        // 显示器用屏幕 DC，窗口用窗口 DC
+        // 显示器/区域用屏幕 DC，窗口用窗口 DC
         var hwnd = target.Kind == CaptureTargetKind.Window ? target.Handle : IntPtr.Zero;
         _sourceHwnd = hwnd;
         _sourceDc = GetDC(hwnd);
         if (_sourceDc == IntPtr.Zero) throw new InvalidOperationException("无法获取设备上下文");
         _ownsSourceDc = true;
+
+        // 区域模式：从屏幕 DC 的指定坐标裁剪
+        if (target.Kind == CaptureTargetKind.Region)
+        {
+            _srcX = target.Left;
+            _srcY = target.Top;
+        }
+        else { _srcX = 0; _srcY = 0; }
 
         _memoryDc = CreateCompatibleDC(_sourceDc);
         _bitmap = CreateCompatibleBitmap(_sourceDc, _width, _height);
@@ -114,8 +123,8 @@ public sealed class GdiScreenCapture : IScreenCapture
 
         try
         {
-            // 将屏幕内容拷贝到内存位图
-            if (!BitBlt(_memoryDc, 0, 0, _width, _height, _sourceDc, 0, 0, SRCCOPY)) return;
+            // 将屏幕内容拷贝到内存位图（区域模式按偏移裁剪）
+            if (!BitBlt(_memoryDc, 0, 0, _width, _height, _sourceDc, _srcX, _srcY, SRCCOPY)) return;
 
             var info = new BITMAPINFO();
             info.bmiHeader.biSize = (uint)Marshal.SizeOf<BITMAPINFOHEADER>();

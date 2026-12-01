@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuickRecord UI design</title>
+<style>
+:root{
+  --page:#EDEDEA; --win:#FFFFFF; --border:#E2E2DD; --divider:#EEEEEA;
+  --ink:#1A1A18; --ink2:#5F5F5A; --ink3:#9B9B94;
+  --red:#E5484D; --red-d:#C7363B; --chip:#F7F7F4; --chip-b:#E4E4DE;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--page);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);padding:44px 28px;-webkit-font-smoothing:antialiased}
+.stage{max-width:1000px;margin:0 auto}
+.stage-label{font-size:11px;color:var(--ink3);letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px;font-weight:600}
+.window{background:var(--win);border:1px solid var(--border);border-radius:12px;box-shadow:0 10px 30px rgba(20,20,18,.07),0 2px 6px rgba(20,20,18,.04);overflow:hidden;margin-bottom:38px}
+.row{display:flex;align-items:stretch;padding:20px 24px;gap:0}
+.cell{padding:0 22px;display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--divider)}
+.cell:first-child{padding-left:0}
+.cell:last-child{border-right:none;padding-right:0}
+.brand{width:170px;flex:none}
+.brand-top{display:flex;align-items:center;gap:10px}
+.logo{width:28px;height:28px;flex:none}
+.product{font-size:15px;font-weight:600;letter-spacing:-.02em}
+.ver{font-size:9px;color:var(--ink3);font-family:var(--mono);margin-top:1px}
+.links{display:flex;align-items:center;gap:6px;margin-top:13px}
+.link{font-size:11px;color:var(--ink2);background:none;border:none;cursor:pointer;padding:2px 3px;font-family:inherit;border-radius:4px}
+.link:hover{color:var(--ink);background:var(--chip)}
+.sep-dot{color:var(--border);font-size:10px}
+.lbl{font-size:9px;font-weight:600;color:var(--ink3);letter-spacing:.1em;text-transform:uppercase;margin-bottom:9px}
+.scope{width:212px;flex:none}
+.seg{display:flex;gap:5px}
+.seg button{flex:1;height:34px;background:var(--chip);border:1px solid var(--chip-b);border-radius:7px;display:flex;align-items:center;justify-content:center;gap:5px;font-size:11px;color:var(--ink2);cursor:pointer;font-family:inherit;transition:.15s}
+.seg button svg{width:14px;height:14px}
+.seg button:hover{border-color:var(--ink3)}
+.seg button.on{background:var(--win);border-color:var(--ink);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.06);font-weight:500}
+.audio{width:148px;flex:none;gap:7px}
+.tog{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--ink2);cursor:pointer}
+.tog svg{width:15px;height:15px;color:var(--ink3)}
+.tog .box{width:14px;height:14px;border:1px solid var(--chip-b);border-radius:3px;background:var(--win);margin-left:auto;display:flex;align-items:center;justify-content:center;flex:none}
+.tog.checked .box{background:var(--ink);border-color:var(--ink)}
+.tog.checked .box:after{content:"";width:7px;height:4px;border-left:1.5px solid #fff;border-bottom:1.5px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.quality{width:182px;flex:none;gap:7px}
+.sels{display:flex;gap:6px}
+.sels select{height:29px;border:1px solid var(--chip-b);border-radius:6px;background:var(--chip);font-size:11px;color:var(--ink);padding:0 8px;font-family:inherit;cursor:pointer;min-width:0;flex:1}
+.action{margin-left:auto;flex:none;width:180px;align-items:flex-end;text-align:right;gap:8px}
+.rec{height:42px;width:170px;border-radius:8px;background:var(--red);color:#fff;border:none;display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;transition:.15s}
+.rec:hover{background:var(--red-d)}
+.rec svg{width:14px;height:14px}
+.rec.stop{background:var(--ink)}
+.rec.stop:hover{background:#000}
+.status{font-size:10px;color:var(--ink3);font-family:var(--mono)}
+.status b{color:var(--ink2);font-weight:500}
+.recording .status b{color:var(--red)}
+.pulse{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--red);margin-right:5px;animation:p 1.6s infinite}
+@keyframes p{0%,100%{opacity:1}50%{opacity:.3}}
+.hint{font-size:11px;color:var(--ink3);line-height:1.7;margin-top:-16px;margin-bottom:26px}
+</style>
+</head>
+<body>
+<div class="stage">
+
+<div class="stage-label">Ready state</div>
+<div class="window">
+  <div class="row">
+    <div class="cell brand">
+      <div class="brand-top">
+        <svg class="logo" viewBox="0 0 16 16" fill="none" stroke="#1A1A18" stroke-width="1.4"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.2" fill="#E5484D" stroke="none"/></svg>
+        <div><div class="product">QuickRecord</div><div class="ver">v1.0 · offline</div></div>
+      </div>
+      <div class="links">
+        <button class="link">Settings</button><span class="sep-dot">·</span>
+        <button class="link">History</button><span class="sep-dot">·</span>
+        <button class="link">Folder</button>
+      </div>
+    </div>
+    <div class="cell scope">
+      <div class="lbl">Capture area</div>
+      <div class="seg">
+        <button class="on"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="3" width="12" height="9" rx="1.5"/><path d="M5.5 14h5M8 12v2"/></svg>全屏</button>
+        <button><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2.5 2"><rect x="2" y="3" width="12" height="10" rx="1"/></svg>区域</button>
+        <button><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="3" width="12" height="10" rx="1.5"/><path d="M2 6h12"/><circle cx="4" cy="4.5" r=".6" fill="currentColor" stroke="none"/></svg>窗口</button>
+      </div>
+    </div>
+    <div class="cell audio">
+      <div class="lbl">Audio</div>
+      <div class="tog checked"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 6h2l3-2.5v9L5 10H3z"/><path d="M10.5 6c.8 1 .8 3 0 4"/></svg>系统声音<span class="box"></span></div>
+      <div class="tog checked"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="6" y="2" width="4" height="7" rx="2"/><path d="M4 8a4 4 0 0 0 8 0M8 12v2M6 14h4"/></svg>麦克风<span class="box"></span></div>
+    </div>
+    <div class="cell quality">
+      <div class="lbl">Quality</div>
+      <div class="sels"><select><option>1080P</option><option>720P</option><option>1440P</option></select><select><option>30 fps</option><option>60 fps</option></select></div>
+      <div class="tog checked" style="margin-top:9px"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1.5a3 3 0 0 0-3 3v3a3 3 0 0 0 6 0v-3a3 3 0 0 0-3-3zM3.5 8a4.5 4.5 0 0 0 9 0M8 12.5v2"/></svg>鼠标效果<span class="box"></span></div>
+    </div>
+    <div class="cell action">
+      <button class="rec"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="4.5" fill="currentColor"/></svg>开始录制</button>
+      <div class="status">就绪 · <b>GDI capture</b></div>
+    </div>
+  </div>
+</div>
+
+<div class="hint">克制的设计：单色强调、1px 边框、线性图标、精准排版。没有渐变、没有发光、没有玻璃拟态。</div>
+
+<div class="stage-label">Recording state</div>
+<div class="window recording">
+  <div class="row">
+    <div class="cell brand">
+      <div class="brand-top">
+        <svg class="logo" viewBox="0 0 16 16" fill="none" stroke="#1A1A18" stroke-width="1.4"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.2" fill="#E5484D" stroke="none"/></svg>
+        <div><div class="product">QuickRecord</div><div class="ver">v1.0 · offline</div></div>
+      </div>
+      <div class="links"><button class="link">Settings</button><span class="sep-dot">·</span><button class="link">History</button><span class="sep-dot">·</span><button class="link">Folder</button></div>
+    </div>
+    <div class="cell scope">
+      <div class="lbl">Capture area</div>
+      <div class="seg">
+        <button class="on"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="3" width="12" height="9" rx="1.5"/><path d="M5.5 14h5M8 12v2"/></svg>全屏</button>
+        <button><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2.5 2"><rect x="2" y="3" width="12" height="10" rx="1"/></svg>区域</button>
+        <button><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="3" width="12" height="10" rx="1.5"/><path d="M2 6h12"/></svg>窗口</button>
+      </div>
+    </div>
+    <div class="cell audio">
+      <div class="lbl">Audio</div>
+      <div class="tog checked"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 6h2l3-2.5v9L5 10H3z"/><path d="M10.5 6c.8 1 .8 3 0 4"/></svg>系统声音<span class="box"></span></div>
+      <div class="tog checked"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="6" y="2" width="4" height="7" rx="2"/><path d="M4 8a4 4 0 0 0 8 0M8 12v2M6 14h4"/></svg>麦克风<span class="box"></span></div>
+    </div>
+    <div class="cell quality">
+      <div class="lbl">Quality</div>
+      <div class="sels"><select><option>1080P</option></select><select><option>30 fps</option></select></div>
+      <div class="tog checked" style="margin-top:9px"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 1.5a3 3 0 0 0-3 3v3a3 3 0 0 0 6 0v-3a3 3 0 0 0-3-3zM3.5 8a4.5 4.5 0 0 0 9 0M8 12.5v2"/></svg>鼠标效果<span class="box"></span></div>
+    </div>
+    <div class="cell action">
+      <button class="rec stop"><svg viewBox="0 0 16 16"><rect x="4" y="4" width="8" height="8" rx="1" fill="currentColor"/></svg>停止录制</button>
+      <div class="status"><span class="pulse"></span><b>00:42</b> · H.264 MP4 · 30 fps</div>
+    </div>
+  </div>
+</div>
+
+</div>
+</body>
+</html>
